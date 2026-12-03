@@ -659,11 +659,33 @@ export default function Home() {
     }
   };
 
-  const suggestedQuestions = [
-    'What are the key concepts in my uploaded materials?',
-    'Summarize the main points from my documents',
-    'Help me understand the frameworks discussed',
-    'What are the practical applications mentioned?',
+  // Study tools on the welcome screen: clicking one fills the question box, so the
+  // student can add a topic before sending.
+  const studyTools = [
+    {
+      label: 'Quiz me',
+      hint: 'Five practice questions',
+      prompt:
+        'Quiz me with five questions based on my course documents. Wait for my answers before giving the correct ones.',
+    },
+    {
+      label: 'Cold call prep',
+      hint: 'Likely questions and short answers',
+      prompt:
+        'Prepare me for a cold call: give the three questions a professor is most likely to ask about my course documents, each with a short answer.',
+    },
+    {
+      label: 'One-page cheat sheet',
+      hint: 'Key concepts and frameworks',
+      prompt:
+        'Make a one-page cheat sheet of the key concepts and frameworks in my course documents.',
+    },
+    {
+      label: 'Explain it simply',
+      hint: 'Plain words with an example',
+      prompt:
+        'Explain the main idea in my course documents in plain words, with one everyday example.',
+    },
   ];
 
   const searchScope = scopeLabel(selectedDocIds, documents.map((d) => d.id), documentsLoaded);
@@ -928,13 +950,14 @@ export default function Home() {
                   concepts, summarize readings, and prepare for discussions.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {suggestedQuestions.map((q, i) => (
+                  {studyTools.map((tool) => (
                     <button
-                      key={i}
-                      onClick={() => setInput(q)}
-                      className="p-3 text-left text-sm text-slate-600 bg-white border border-slate-200 rounded-lg hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
+                      key={tool.label}
+                      onClick={() => setInput(tool.prompt)}
+                      className="p-3 text-left bg-white border border-slate-200 rounded-lg hover:border-columbia-400 hover:bg-columbia-50 transition-colors"
                     >
-                      {q}
+                      <span className="block text-sm font-semibold text-slate-800">{tool.label}</span>
+                      <span className="block text-xs text-slate-500 mt-1">{tool.hint}</span>
                     </button>
                   ))}
                 </div>
